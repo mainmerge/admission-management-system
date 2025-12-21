@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Оценки</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen py-10">
+
+<div class="max-w-6xl mx-auto bg-white rounded-xl shadow-md p-8">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-800">
+            Оценки студентов
+        </h1>
+
+        <div class="flex gap-3">
+            <a th:href="@{/grades/average}"
+               class="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700">
+                📊 Средний балл
+            </a>
+
+            <a th:href="@{/grades/new}"
+               class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                ➕ Добавить оценку
+            </a>
+        </div>
+    </div>
+
+    <!-- 🔍 Search -->
+    <form method="get" th:action="@{/grades}" class="flex gap-3 mb-6">
+        <input type="text"
+               name="keyword"
+               th:value="${keyword}"
+               placeholder="Поиск по студенту или курсу..."
+               class="flex-1 px-4 py-2 border rounded-md">
+
+        <button type="submit"
+                class="bg-gray-900 text-white px-6 py-2 rounded-md">
+            Поиск
+        </button>
+    </form>
+
+    <!-- Table -->
+    <table class="w-full border border-gray-200 rounded-lg overflow-hidden">
+        <thead class="bg-gray-100">
+        <tr>
+            <th class="px-4 py-3 text-left">Студент</th>
+            <th class="px-4 py-3 text-left">Курс</th>
+            <th class="px-4 py-3 text-center">Оценка</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="g : ${grades}" class="border-t hover:bg-gray-50">
+            <td class="px-4 py-3" th:text="${g.student.fullName}"></td>
+            <td class="px-4 py-3" th:text="${g.course.title}"></td>
+            <td class="px-4 py-3 text-center font-semibold"
+                th:text="${g.grade}"></td>
+        </tr>
+
+        <tr th:if="${#lists.isEmpty(grades)}">
+            <td colspan="3" class="text-center py-6 text-gray-500">
+                Оценки не найдены
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="mt-6">
+        <a th:href="@{/home}" class="text-blue-600 hover:underline">
+            ← Вернуться в панель преподавателя
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

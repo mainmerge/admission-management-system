@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация преподавателя</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="bg-white w-full max-w-lg rounded-xl shadow-lg p-10">
+
+    <!-- Title -->
+    <div class="text-center mb-8">
+        <h1 class="text-2xl font-bold text-gray-800">
+            Платформа управления образовательными курсами
+        </h1>
+        <p class="text-gray-500 mt-2">
+            Веб-приложение для преподавателей и администраторов
+        </p>
+    </div>
+
+    <!-- Registration -->
+    <h2 class="text-xl font-semibold text-center mb-6">
+        Регистрация преподавателя
+    </h2>
+
+    <form th:action="@{/register}" method="post" class="space-y-4">
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">
+                Email
+            </label>
+            <input type="email" name="email" required
+                   class="w-full mt-1 px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700">
+                Пароль
+            </label>
+            <input type="password" name="password" required
+                   class="w-full mt-1 px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <button type="submit"
+                class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition">
+            Зарегистрироваться
+        </button>
+
+        <p th:if="${error}" th:text="${error}"
+           class="text-red-500 text-sm text-center"></p>
+    </form>
+
+    <p class="text-center text-sm text-gray-600 mt-6">
+        Уже есть аккаунт?
+        <a th:href="@{/login}" class="text-blue-600 hover:underline">
+            Войти
+        </a>
+    </p>
+
+</div>
+
+</body>
+</html>

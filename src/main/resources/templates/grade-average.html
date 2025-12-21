@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Средний балл</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen py-10">
+
+<div class="max-w-xl mx-auto bg-white rounded-xl shadow-md p-8">
+
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">
+        📊 Средний балл по курсу
+    </h1>
+
+    <!-- Форма выбора курса -->
+    <form th:action="@{/grades/average}" method="post" class="mb-6">
+
+        <label class="block mb-2 font-medium">Курс:</label>
+
+        <select name="courseId"
+                class="w-full border px-4 py-2 rounded mb-4"
+                required>
+
+            <option value="" disabled selected>Выберите курс</option>
+
+            <option th:each="c : ${courses}"
+                    th:value="${c.id}"
+                    th:text="${c.title}"
+                    th:selected="${c.id == selectedCourseId}">
+            </option>
+
+        </select>
+
+        <button type="submit"
+                class="bg-green-600 text-white px-6 py-2 rounded
+                       hover:bg-green-700 transition">
+            Посчитать
+        </button>
+    </form>
+
+    <!-- Результат -->
+    <div th:if="${average != null}"
+         class="bg-green-100 text-green-800 px-4 py-3 rounded">
+        Средний балл: <b th:text="${#numbers.formatDecimal(average, 1, 2)}"></b>
+    </div>
+
+    <!-- Back -->
+    <div class="mt-6">
+        <a th:href="@{/grades}"
+           class="text-blue-600 hover:underline">
+            ← Назад к оценкам
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
