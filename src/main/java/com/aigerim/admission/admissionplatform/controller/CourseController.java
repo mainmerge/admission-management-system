@@ -21,7 +21,6 @@ public class CourseController {
         this.teacherRepository = teacherRepository;
     }
 
-    // 📌 Список курсов + поиск
     @GetMapping
     public String listCourses(
             @RequestParam(required = false) String keyword,
@@ -40,22 +39,30 @@ public class CourseController {
         return "courses";
     }
 
-    // 📌 Форма добавления курса
     @GetMapping("/new")
-    public String showForm(Model model) {
+    public String newCourse(Model model) {
         model.addAttribute("course", new Course());
         model.addAttribute("teachers", teacherRepository.findAll());
         return "course-form";
     }
 
-    // 📌 Сохранение курса
     @PostMapping("/save")
     public String saveCourse(@ModelAttribute Course course) {
         courseRepository.save(course);
         return "redirect:/courses";
     }
 
-    // 📌 Удаление курса с обработкой FK
+    @GetMapping("/edit/{id}")
+    public String editCourse(@PathVariable Long id, Model model) {
+        Course course = courseRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid course id: " + id));
+
+        model.addAttribute("course", course);
+        model.addAttribute("teachers", teacherRepository.findAll());
+
+        return "course-form";
+    }
+
     @PostMapping("/delete/{id}")
     public String deleteCourse(@PathVariable Long id, Model model) {
         try {

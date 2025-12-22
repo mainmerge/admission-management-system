@@ -17,17 +17,13 @@ public class StudentController {
         this.studentRepository = studentRepository;
     }
 
-    // 📌 список студентов + поиск
     @GetMapping
-    public String listStudents(
-            @RequestParam(required = false) String keyword,
-            Model model) {
+    public String listStudents(@RequestParam(required = false) String keyword,
+                               Model model) {
 
         if (keyword != null && !keyword.isBlank()) {
-            model.addAttribute(
-                    "students",
-                    studentRepository.findByFullNameContainingIgnoreCase(keyword)
-            );
+            model.addAttribute("students",
+                    studentRepository.findByFullNameContainingIgnoreCase(keyword));
         } else {
             model.addAttribute("students", studentRepository.findAll());
         }
@@ -36,30 +32,34 @@ public class StudentController {
         return "students";
     }
 
-    // 📌 форма добавления
     @GetMapping("/new")
-    public String newStudentForm(Model model) {
+    public String newStudent(Model model) {
         model.addAttribute("student", new Student());
         return "student-form";
     }
 
-    // 📌 сохранить студента
+    @GetMapping("/edit/{id}")
+    public String editStudent(@PathVariable Long id, Model model) {
+        Student student = studentRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid student id: " + id));
+
+        model.addAttribute("student", student);
+        return "student-form"; // используем тот же шаблон
+    }
+
     @PostMapping
     public String saveStudent(@ModelAttribute Student student) {
         studentRepository.save(student);
         return "redirect:/students";
     }
 
-    // 📌 удалить студента (с защитой)
     @PostMapping("/delete/{id}")
     public String deleteStudent(@PathVariable Long id, Model model) {
         try {
             studentRepository.deleteById(id);
         } catch (DataIntegrityViolationException e) {
-            model.addAttribute(
-                    "error",
-                    "Нельзя удалить студента, так как у него есть оценки"
-            );
+            model.addAttribute("error",
+                    "Нельзя удалить студента, так как у него есть оценки");
             model.addAttribute("students", studentRepository.findAll());
             return "students";
         }

@@ -22,13 +22,11 @@ public class ScheduleController {
         this.courseRepository = courseRepository;
     }
 
-    // 📌 список + поиск
     @GetMapping
     public String list(
             @RequestParam(required = false) String keyword,
             Model model
     ) {
-
         if (keyword != null && !keyword.isBlank()) {
             model.addAttribute(
                     "scheduleList",
@@ -42,22 +40,29 @@ public class ScheduleController {
         return "schedule";
     }
 
-    // 📌 форма добавления
     @GetMapping("/new")
-    public String showForm(Model model) {
+    public String newForm(Model model) {
         model.addAttribute("schedule", new Schedule());
         model.addAttribute("courses", courseRepository.findAll());
         return "schedule-form";
     }
 
-    // 📌 сохранить
+    @GetMapping("/edit/{id}")
+    public String editForm(@PathVariable Long id, Model model) {
+        Schedule schedule = scheduleRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Invalid schedule id: " + id));
+
+        model.addAttribute("schedule", schedule);
+        model.addAttribute("courses", courseRepository.findAll());
+        return "schedule-form";
+    }
+
     @PostMapping("/save")
     public String save(@ModelAttribute Schedule schedule) {
         scheduleRepository.save(schedule);
         return "redirect:/schedule";
     }
 
-    // 📌 удалить
     @PostMapping("/delete/{id}")
     public String delete(@PathVariable Long id) {
         scheduleRepository.deleteById(id);

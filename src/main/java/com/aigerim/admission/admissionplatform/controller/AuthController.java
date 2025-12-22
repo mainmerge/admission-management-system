@@ -18,7 +18,6 @@ public class AuthController {
         this.passwordEncoder = passwordEncoder;
     }
 
-    // 🔹 ROOT → REGISTER
     @GetMapping("/")
     public String root() {
         return "register";

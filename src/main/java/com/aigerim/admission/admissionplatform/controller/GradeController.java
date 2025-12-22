@@ -26,7 +26,6 @@ public class GradeController {
         this.studentRepository = studentRepository;
     }
 
-    // 📌 Список оценок + поиск
     @GetMapping
     public String listGrades(
             @RequestParam(required = false) String keyword,
@@ -42,7 +41,6 @@ public class GradeController {
         return "grades";
     }
 
-    // ➕ Форма добавления оценки
     @GetMapping("/new")
     public String showForm(Model model) {
         model.addAttribute("grade", new Grade());
@@ -51,21 +49,17 @@ public class GradeController {
         return "grade-form";
     }
 
-    // 💾 Сохранение оценки
     @PostMapping("/save")
     public String saveGrade(@ModelAttribute Grade grade) {
         gradeRepository.save(grade);
         return "redirect:/grades";
     }
-
-    // 📊 Страница выбора курса для среднего балла
     @GetMapping("/average")
     public String averageForm(Model model) {
         model.addAttribute("courses", courseRepository.findAll());
         return "grade-average";
     }
 
-    // 📊 Расчёт среднего балла по курсу
     @PostMapping("/average")
     public String calculateAverage(
             @RequestParam Long courseId,

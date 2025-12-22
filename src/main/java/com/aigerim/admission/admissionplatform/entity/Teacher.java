@@ -16,7 +16,6 @@ public class Teacher {
     @Column(nullable = false, unique = true)
     private String email;
 
-    // constructors
     public Teacher() {}
 
     public Teacher(String fullName, String email) {
@@ -24,7 +23,6 @@ public class Teacher {
         this.email = email;
     }
 
-    // getters & setters
     public Long getId() {
         return id;
     }

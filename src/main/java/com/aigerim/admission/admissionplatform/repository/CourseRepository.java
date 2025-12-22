@@ -7,6 +7,5 @@ import java.util.List;
 
 public interface CourseRepository extends JpaRepository<Course, Long> {
 
-    // 🔍 Поиск по названию курса (case-insensitive)
     List<Course> findByTitleContainingIgnoreCase(String keyword);
 }

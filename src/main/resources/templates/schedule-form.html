@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Добавить занятие</title>
+    <title>Занятие</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -10,27 +10,31 @@
 
 <div class="bg-white w-full max-w-xl rounded-xl shadow-lg p-8">
 
-    <!-- Header -->
     <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">
-        Добавление занятия
+        <span th:text="${schedule.id == null ? 'Добавить занятие' : 'Редактировать занятие'}"></span>
     </h1>
 
-    <!-- Form -->
     <form th:action="@{/schedule/save}"
           th:object="${schedule}"
           method="post"
           class="space-y-4">
+
+        <!-- ID -->
+        <input type="hidden" th:field="*{id}"/>
 
         <!-- Course -->
         <div>
             <label class="block text-sm font-medium text-gray-700">
                 Курс
             </label>
-            <select name="course.id"
+
+            <select th:field="*{course.id}"
                     required
                     class="w-full mt-1 px-4 py-2 border rounded-md
                            focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">Выберите курс</option>
+
+                <option value="">— Выберите курс —</option>
+
                 <option th:each="c : ${courses}"
                         th:value="${c.id}"
                         th:text="${c.title}">
@@ -46,8 +50,7 @@
             <input type="date"
                    th:field="*{lessonDate}"
                    required
-                   class="w-full mt-1 px-4 py-2 border rounded-md
-                          focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   class="w-full mt-1 px-4 py-2 border rounded-md">
         </div>
 
         <!-- Time -->
@@ -58,13 +61,11 @@
             <input type="time"
                    th:field="*{lessonTime}"
                    required
-                   class="w-full mt-1 px-4 py-2 border rounded-md
-                          focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   class="w-full mt-1 px-4 py-2 border rounded-md">
         </div>
 
         <!-- Buttons -->
         <div class="flex justify-between items-center pt-4">
-
             <a th:href="@{/schedule}"
                class="text-blue-600 hover:underline">
                 ← Назад

@@ -7,6 +7,5 @@ import java.util.List;
 
 public interface ScheduleRepository extends JpaRepository<Schedule, Long> {
 
-    // 🔍 Поиск по названию курса
     List<Schedule> findByCourse_TitleContainingIgnoreCase(String keyword);
 }

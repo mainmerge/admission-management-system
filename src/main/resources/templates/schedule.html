@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Расписание</title>
+    <title>Расписание занятий</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -16,15 +16,16 @@
             Расписание занятий
         </h1>
 
-        <a href="/schedule/new"
+        <a th:href="@{/schedule/new}"
            class="bg-blue-600 text-white px-4 py-2 rounded-md
                   hover:bg-blue-700 transition">
             ➕ Добавить занятие
         </a>
     </div>
 
-    <!-- 🔍 Search -->
-    <form method="get" th:action="@{/schedule}"
+    <!-- Search -->
+    <form method="get"
+          th:action="@{/schedule}"
           class="flex gap-3 mb-6">
 
         <input type="text"
@@ -70,8 +71,17 @@
                     th:text="${s.lessonTime}">
                 </td>
 
-                <!-- Delete -->
-                <td class="px-4 py-3 text-center">
+                <!-- Actions -->
+                <td class="px-4 py-3 text-center flex justify-center gap-2">
+
+                    <!-- Edit -->
+                    <a th:href="@{/schedule/edit/{id}(id=${s.id})}"
+                       class="bg-yellow-500 text-white px-3 py-1 rounded
+                              hover:bg-yellow-600 transition">
+                        ✏️ Изменить
+                    </a>
+
+                    <!-- Delete -->
                     <form th:action="@{/schedule/delete/{id}(id=${s.id})}"
                           method="post"
                           onsubmit="return confirm('Удалить это занятие?');">
@@ -81,11 +91,11 @@
                             🗑 Удалить
                         </button>
                     </form>
-                </td>
 
+                </td>
             </tr>
 
-            <!-- empty state -->
+            <!-- empty -->
             <tr th:if="${#lists.isEmpty(scheduleList)}">
                 <td colspan="4"
                     class="text-center py-6 text-gray-500">

@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Добавить студента</title>
+    <title>Студент</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -10,59 +10,46 @@
 
 <div class="bg-white w-full max-w-xl rounded-xl shadow-lg p-8">
 
-    <!-- Header -->
-    <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">
-        Добавление студента
+    <h1 class="text-2xl font-bold mb-6 text-center">
+        <span th:text="${student.id == null ? 'Добавление студента' : 'Редактирование студента'}"></span>
     </h1>
 
-    <!-- Form -->
     <form th:action="@{/students}"
           th:object="${student}"
           method="post"
           class="space-y-4">
 
-        <!-- Full name -->
+        <!-- ID -->
+        <input type="hidden" th:field="*{id}">
+
         <div>
-            <label class="block text-sm font-medium text-gray-700">
-                ФИО студента
-            </label>
+            <label class="block text-sm font-medium">ФИО</label>
             <input type="text"
                    th:field="*{fullName}"
                    required
-                   class="w-full mt-1 px-4 py-2 border rounded-md
-                          focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   class="w-full px-4 py-2 border rounded-md">
         </div>
 
-        <!-- Email -->
         <div>
-            <label class="block text-sm font-medium text-gray-700">
-                Email
-            </label>
+            <label class="block text-sm font-medium">Email</label>
             <input type="email"
                    th:field="*{email}"
                    required
-                   class="w-full mt-1 px-4 py-2 border rounded-md
-                          focus:outline-none focus:ring-2 focus:ring-blue-500">
+                   class="w-full px-4 py-2 border rounded-md">
         </div>
 
-        <!-- Buttons -->
-        <div class="flex justify-between items-center pt-4">
-
-            <a th:href="@{/students}"
-               class="text-blue-600 hover:underline">
+        <div class="flex justify-between pt-4">
+            <a th:href="@{/students}" class="text-blue-600 hover:underline">
                 ← Назад
             </a>
 
             <button type="submit"
-                    class="bg-blue-600 text-white px-6 py-2 rounded-md
-                           hover:bg-blue-700 transition">
+                    class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700">
                 Сохранить
             </button>
         </div>
-
     </form>
 
 </div>
-
 </body>
 </html>

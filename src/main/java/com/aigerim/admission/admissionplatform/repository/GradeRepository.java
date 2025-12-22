@@ -9,7 +9,6 @@ import java.util.List;
 
 public interface GradeRepository extends JpaRepository<Grade, Long> {
 
-    // 🔍 Поиск по имени студента ИЛИ названию курса
     @Query("""
         SELECT g
         FROM Grade g
@@ -18,7 +17,6 @@ public interface GradeRepository extends JpaRepository<Grade, Long> {
     """)
     List<Grade> search(@Param("keyword") String keyword);
 
-    // 📊 Средний балл по курсу
     @Query("""
         SELECT AVG(g.grade)
         FROM Grade g

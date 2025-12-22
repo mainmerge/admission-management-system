@@ -16,21 +16,18 @@ public class TeacherController {
         this.teacherRepository = teacherRepository;
     }
 
-    // список преподавателей
     @GetMapping
     public String listTeachers(Model model) {
         model.addAttribute("teachers", teacherRepository.findAll());
         return "teachers";
     }
 
-    // форма добавления
     @GetMapping("/new")
     public String newTeacherForm(Model model) {
         model.addAttribute("teacher", new Teacher());
         return "teacher-form";
     }
 
-    // сохранить преподавателя
     @PostMapping
     public String saveTeacher(@ModelAttribute Teacher teacher) {
         teacherRepository.save(teacher);

@@ -12,20 +12,16 @@
 
     <!-- Header -->
     <div class="flex justify-between items-center mb-6">
-        <h1 class="text-2xl font-bold text-gray-800">
-            Курсы
-        </h1>
+        <h1 class="text-2xl font-bold text-gray-800">Курсы</h1>
 
-        <a href="/courses/new"
-           class="bg-blue-600 text-white px-4 py-2 rounded-md
-                  hover:bg-blue-700 transition">
+        <a th:href="@{/courses/new}"
+           class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700">
             ➕ Добавить курс
         </a>
     </div>
 
-    <!-- 🔍 Search -->
-    <form method="get" action="/courses"
-          class="flex gap-2 mb-4">
+    <!-- Search -->
+    <form method="get" th:action="@{/courses}" class="flex gap-2 mb-4">
         <input type="text"
                name="keyword"
                th:value="${keyword}"
@@ -38,7 +34,7 @@
         </button>
     </form>
 
-    <!-- ❌ Error -->
+    <!-- Error -->
     <div th:if="${error}"
          class="mb-4 bg-red-100 text-red-700 px-4 py-3 rounded">
         <span th:text="${error}"></span>
@@ -58,13 +54,11 @@
             </thead>
 
             <tbody class="divide-y">
-            <tr th:each="course : ${courses}"
-                class="hover:bg-gray-50">
+            <tr th:each="course : ${courses}" class="hover:bg-gray-50">
 
-                <td class="px-6 py-4"
-                    th:text="${course.id}"></td>
+                <td class="px-6 py-4" th:text="${course.id}"></td>
 
-                <td class="px-6 py-4 font-medium text-gray-800"
+                <td class="px-6 py-4 font-medium"
                     th:text="${course.title}"></td>
 
                 <td class="px-6 py-4 text-gray-600"
@@ -74,24 +68,28 @@
                     th:text="${course.teacher != null ? course.teacher.fullName : '—'}">
                 </td>
 
-                <!-- 🗑 Delete -->
-                <td class="px-6 py-4 text-center">
+                <td class="px-6 py-4 text-center flex justify-center gap-2">
+
+                    <!-- Edit -->
+                    <a th:href="@{/courses/edit/{id}(id=${course.id})}"
+                       class="bg-yellow-500 text-white px-3 py-1 rounded hover:bg-yellow-600">
+                        ✏️ Изменить
+                    </a>
+
+                    <!-- Delete -->
                     <form th:action="@{/courses/delete/{id}(id=${course.id})}"
                           method="post"
-                          onsubmit="return confirm('Удалить этот курс?');">
+                          onsubmit="return confirm('Удалить курс?');">
                         <button type="submit"
-                                class="bg-red-500 text-white px-3 py-1 rounded
-                                       hover:bg-red-600 transition">
+                                class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
                             🗑 Удалить
                         </button>
                     </form>
                 </td>
             </tr>
 
-            <!-- empty -->
             <tr th:if="${#lists.isEmpty(courses)}">
-                <td colspan="5"
-                    class="text-center py-6 text-gray-500">
+                <td colspan="5" class="text-center py-6 text-gray-500">
                     Курсы не найдены
                 </td>
             </tr>
